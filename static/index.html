@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VariantGlance · Local workspace</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/lucide.js"></script>
+    <script defer src="/static/igv.min.js"></script>
+    <script defer src="/static/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <img src="/static/mark.svg" alt="" />Variant<span>Glance</span>
+        </div>
+        <div class="grow"></div>
+        <span class="online"><i></i>Local model</span>
+        <button
+          id="help"
+          class="icon"
+          title="Lookup guide"
+          aria-label="Lookup guide"
+        >
+          <i data-lucide="circle-help"></i>
+        </button>
+        <button id="import" class="primary">
+          <i data-lucide="upload"></i>Import data
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="dataset">
+        <div class="db"><i data-lucide="database"></i></div>
+        <div class="pick">
+          <small>ACTIVE DATASET</small>
+          <div>
+            <select id="dataset" aria-label="Active dataset"></select
+            ><i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+        <span class="demo" id="demo">DEMO</span>
+        <div class="sep"></div>
+        <div class="meta" id="assembly"></div>
+        <div class="meta" id="bam"></div>
+        <button class="plain" id="details">
+          <i data-lucide="info"></i>Dataset details
+        </button>
+      </section>
+      <div class="grid">
+        <section class="panel chat">
+          <div class="heading">
+            <i data-lucide="messages-square"></i>
+            <h2>Lookup chat</h2>
+            <div class="grow"></div>
+            <button
+              id="clear"
+              class="icon"
+              title="New chat"
+              aria-label="New chat"
+            >
+              <i data-lucide="square-pen"></i>
+            </button>
+          </div>
+          <div id="messages" aria-live="polite"></div>
+          <div class="bottom">
+            <form id="compose">
+              <textarea
+                rows="2"
+                id="ask"
+                maxlength="360"
+                required
+                placeholder="Ask about genes or variants…"
+                aria-label="Ask about genes or variants"
+              ></textarea>
+              <div>
+                <span>Enter to send</span
+                ><button
+                  class="primary"
+                  title="Send lookup"
+                  aria-label="Send lookup"
+                >
+                  <i data-lucide="arrow-up"></i>
+                </button>
+              </div>
+            </form>
+            <div class="foot">
+              <i data-lucide="lock-keyhole"></i>Local lookup only · No
+              interpretation
+            </div>
+          </div>
+        </section>
+        <section class="right">
+          <div class="panel overview">
+            <div class="heading">
+              <h2>Chromosome overview</h2>
+              <div class="grow"></div>
+              <span class="legend"><b></b>Non-SVs <b></b>SVs</span>
+            </div>
+            <div id="chart"></div>
+          </div>
+          <div class="panel results">
+            <div class="heading">
+              <h2 id="resultTitle">Results</h2>
+              <span class="total" id="total"></span>
+              <div class="grow"></div>
+              <div class="switch">
+                <button id="variants"><i data-lucide="list"></i>Variants</button
+                ><button id="genes"><i data-lucide="dna"></i>Genes</button>
+              </div>
+            </div>
+            <div id="quick"></div>
+            <div id="filters"></div>
+            <div id="table"></div>
+            <div class="paging">
+              <span id="range"></span>
+              <div class="grow"></div>
+              <button class="icon" id="prev" aria-label="Previous page">
+                <i data-lucide="chevron-left"></i></button
+              ><button class="icon" id="next" aria-label="Next page">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="heading">
+        <h2></h2>
+        <div class="grow"></div>
+        <button class="icon" id="close" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <template id="upload">
+      <form id="files">
+        <label
+          >Dataset name<input
+            name="name"
+            placeholder="Defaults to the first file name"
+            maxlength="100"
+        /></label>
+        <div class="line">
+          <label
+            >Reference assembly<select name="assembly" required>
+              <option value="">Select assembly</option>
+              <option>GRCh37</option>
+              <option>GRCh38</option>
+              <option value="new">Add custom FASTA…</option>
+            </select></label
+          >
+          <label
+            >VCF sample<input name="sample" placeholder="Auto if single sample"
+          /></label>
+        </div>
+        <div id="custom" hidden>
+          <label
+            >Reference name<input
+              name="refname"
+              placeholder="Defaults to the FASTA file name"
+              maxlength="100"
+          /></label>
+          <label
+            >Reference genome · FASTA or FASTA.gz<input
+              type="file"
+              name="fasta"
+              accept=".fa,.fasta,.fna,.gz,.bgz"
+          /></label>
+          <label data-folder="fasta" hidden
+            >Or from the data folder<select name="fasta_path"></select
+          ></label>
+          <p>
+            Indexed once and kept for later imports. Allow about 3 GB for a
+            human genome.
+          </p>
+        </div>
+        <div id="references"></div>
+        <label
+          >Variant files · VCF or VCF.gz<input
+            type="file"
+            name="vcf"
+            accept=".vcf,.gz,.bgz"
+            multiple
+        /></label>
+        <fieldset data-folder="vcf" hidden>
+          <legend>Or from the data folder, without copying</legend>
+          <div class="choices"></div>
+        </fieldset>
+        <p>
+          Choose one or more callsets (small variants, SVs or STRs) from the
+          same sample and assembly. For multi-sample files enter the exact
+          sample name above.
+        </p>
+        <label
+          >Sorted BAM · optional<input type="file" name="bam" accept=".bam"
+        /></label>
+        <label
+          >BAM index · optional<input type="file" name="bai" accept=".bai"
+        /></label>
+        <label data-folder="bam" hidden
+          >Or a BAM from the data folder, without copying<select
+            name="bam_path"
+          ></select
+        ></label>
+        <details>
+          <summary>Trio · optional</summary>
+          <p>
+            Needs a joint VCF with the child and both parents. Enter the child
+            as the VCF sample above.
+          </p>
+          <div class="line">
+            <label>Father sample<input name="father" maxlength="150" /></label>
+            <label>Mother sample<input name="mother" maxlength="150" /></label>
+          </div>
+        </details>
+        <p>
+          Use matching reads. A missing BAI is built locally. The index and any
+          reads persist in the Docker volume.
+        </p>
+        <div role="alert"></div>
+        <div id="progress">
+          <div class="step"><b aria-live="polite"></b><span></span></div>
+          <progress max="1" aria-label="Import progress"></progress>
+          <p></p>
+        </div>
+        <button class="primary">
+          <i data-lucide="database"></i>Import and index
+        </button>
+      </form>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    image: variant-glance:local
+    ports:
+      - "127.0.0.1:8731:8000"
+    volumes:
+      - datasets:/data
+      - ${VG_FILES:-./files}:/files:ro
+    cap_drop: [ALL]
+    mem_limit: 6g
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/datasets')"]
+      interval: 15s
+      start_period: 25s
+      timeout: 5s
+      retries: 4
+volumes:
+  datasets:

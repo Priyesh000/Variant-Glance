@@ -1,0 +1,49 @@
+1
+00:00:00,130 --> 00:00:03,218
+Which genes have both
+an SNV and a deletion?
+
+2
+00:00:03,370 --> 00:00:06,309
+In VariantGlance, load your VCF and BAM.
+
+3
+00:00:06,540 --> 00:00:08,156
+Then ask in plain English.
+
+4
+00:00:08,520 --> 00:00:10,840
+We get four genes. Let's look at one.
+
+5
+00:00:11,350 --> 00:00:15,185
+Click MSH2, and the reads
+open right in IGV.
+
+6
+00:00:15,460 --> 00:00:20,361
+These are candidate pairs. We can't tell
+if they're on opposite copies of the gene.
+
+7
+00:00:20,560 --> 00:00:23,541
+In this ClinVar example, 36 sites match.
+
+8
+00:00:23,750 --> 00:00:26,241
+Just the deletions? That leaves 18.
+
+9
+00:00:26,650 --> 00:00:30,698
+Here, we searched for short tandem repeats
+with a copy count above ten.
+
+10
+00:00:31,010 --> 00:00:34,930
+VariantGlance runs a small
+language model locally in Docker.
+
+11
+00:00:35,220 --> 00:00:37,988
+Your genomic data never
+goes to the cloud.

@@ -1,0 +1,11 @@
+work/
+model/
+assets/*.2bit
+demo/*.parquet
+demo/meta.json
+__pycache__/
+.playwright-cli/
+output/
+.DS_Store
+assets/*.part
+files/

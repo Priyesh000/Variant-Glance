@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!Dockerfile
+!model/
+!assets/
+!demo/
+!*.py
+!static/
+!tests/

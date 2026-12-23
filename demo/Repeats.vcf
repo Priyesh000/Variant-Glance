@@ -1,0 +1,77 @@
+##fileformat=VCFv4.1
+##FILTER=<ID=PASS,Description="All filters passed">
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr2,length=242193529>
+##contig=<ID=chr3,length=198295559>
+##contig=<ID=chr4,length=190214555>
+##contig=<ID=chr5,length=181538259>
+##contig=<ID=chr6,length=170805979>
+##contig=<ID=chr7,length=159345973>
+##contig=<ID=chr8,length=145138636>
+##contig=<ID=chr9,length=138394717>
+##contig=<ID=chr10,length=133797422>
+##contig=<ID=chr11,length=135086622>
+##contig=<ID=chr12,length=133275309>
+##contig=<ID=chr13,length=114364328>
+##contig=<ID=chr14,length=107043718>
+##contig=<ID=chr15,length=101991189>
+##contig=<ID=chr16,length=90338345>
+##contig=<ID=chr17,length=83257441>
+##contig=<ID=chr18,length=80373285>
+##contig=<ID=chr19,length=58617616>
+##contig=<ID=chr20,length=64444167>
+##contig=<ID=chr21,length=46709983>
+##contig=<ID=chr22,length=50818468>
+##contig=<ID=chrX,length=156040895>
+##contig=<ID=chrY,length=57227415>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Coverage from maternal and paternal assembly">
+##FORMAT=<ID=FT,Number=1,Type=String,Description="Genotype passes for having diploid single coverage or fails">
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="SVTYPE">
+##INFO=<ID=SVLEN,Number=1,Type=Integer,Description="SVLEN">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Allele count in genotypes">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total number of alleles in called genotypes">
+##INFO=<ID=NS,Number=1,Type=Integer,Description="Number of samples with data">
+##INFO=<ID=AC_Hom,Number=A,Type=Integer,Description="Allele counts in homozygous genotypes">
+##INFO=<ID=AC_Het,Number=A,Type=Integer,Description="Allele counts in heterozygous genotypes">
+##INFO=<ID=AC_Hemi,Number=A,Type=Integer,Description="Allele counts in hemizygous genotypes">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele frequency">
+##INFO=<ID=MAF,Number=1,Type=Float,Description="Frequency of the second most common allele">
+##INFO=<ID=HWE,Number=A,Type=Float,Description="HWE test (PMID:15789306); 1=good, 0=bad">
+##INFO=<ID=ExcHet,Number=A,Type=Float,Description="Test excess heterozygosity; 1=good, 0=bad">
+##INFO=<ID=TRF,Number=0,Type=Flag,Description="Entry hits a tandem repeat region">
+##INFO=<ID=TRFdiff,Number=1,Type=Float,Description="ALT TR copy difference from reference">
+##INFO=<ID=TRFrepeat,Number=1,Type=String,Description="Repeat motif">
+##INFO=<ID=TRFovl,Number=1,Type=Float,Description="Percent of ALT covered by TRF annotation">
+##INFO=<ID=TRFstart,Number=1,Type=Integer,Description="Start position of discovered repeat">
+##INFO=<ID=TRFend,Number=1,Type=Integer,Description="End position of discovered repeat">
+##INFO=<ID=TRFperiod,Number=1,Type=Integer,Description="Period size of the repeat">
+##INFO=<ID=TRFcopies,Number=1,Type=Float,Description="Number of copies aligned with the consensus pattern">
+##INFO=<ID=TRFscore,Number=1,Type=Integer,Description="Alignment score">
+##INFO=<ID=TRFentropy,Number=1,Type=Float,Description="Entropy measure">
+##INFO=<ID=TRFsim,Number=1,Type=Float,Description="Similarity of ALT sequence to generated motif faux sequence">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG002
+chr2	47437419	.	C	CAAATAAAT	60	PASS	AN=2;AC=1;NS=86;AF=0.267442;MAF=0.267442;AC_Het=34;AC_Hom=12;AC_Hemi=0;HWE=1;ExcHet=0.605052;TRF;TRFdiff=2;TRFrepeat=AAAT;TRFovl=1;TRFstart=47437419;TRFend=47437462;TRFperiod=4;TRFcopies=10.8;TRFscore=129;TRFentropy=0.78	GT:FT:AD	0|1:PASS:1,1
+chr2	47461912	.	T	TTTTTC	60	PASS	AN=2;AC=1;NS=86;AF=0.180233;MAF=0.180233;AC_Het=25;AC_Hom=6;AC_Hemi=0;HWE=1;ExcHet=0.728853;TRF;TRFdiff=1;TRFrepeat=TCTTT;TRFovl=1;TRFstart=47461898;TRFend=47462079;TRFperiod=5;TRFcopies=36;TRFscore=349;TRFentropy=0.9	GT:FT:AD	1|0:PASS:1,1
+chr2	47480268	.	TCCCCTTCCCTTC	T	60	PASS	SVTYPE=DEL;SVLEN=12;AN=2;AC=1;NS=86;AF=0.0174419;MAF=0.0174419;AC_Het=3;AC_Hom=0;AC_Hemi=0;HWE=1;ExcHet=0.982456;TRF;TRFdiff=-2.4;TRFrepeat=TCCCT;TRFovl=1;TRFstart=47480015;TRFend=47480349;TRFperiod=5;TRFcopies=55.4;TRFscore=313;TRFentropy=1.07	GT:FT:AD	0|1:PASS:1,1
+chr4	3083530	.	TACACACACAC	T	60	PASS	SVTYPE=DEL;SVLEN=10;AN=2;AC=2;NS=86;AF=0.151163;MAF=0.151163;AC_Het=16;AC_Hom=10;AC_Hemi=0;HWE=0.0198665;ExcHet=0.997155;TRF;TRFdiff=-5;TRFrepeat=AC;TRFovl=1;TRFstart=3083530;TRFend=3083586;TRFperiod=2;TRFcopies=23.5;TRFscore=171;TRFentropy=1	GT:FT:AD	1|1:PASS:1,1
+chr6	16308322	.	TCACACA	T	60	PASS	AN=2;AC=1;NS=86;AF=0.238372;MAF=0.238372;AC_Het=31;AC_Hom=10;AC_Hemi=0;HWE=1;ExcHet=0.67134;TRF;TRFdiff=-3;TRFrepeat=CA;TRFovl=1;TRFstart=16308322;TRFend=16308368;TRFperiod=2;TRFcopies=20.5;TRFscore=141;TRFentropy=1	GT:FT:AD	1|0:PASS:1,1
+chr6	16372934	.	TAAACAAACAAAC	T	60	PASS	SVTYPE=DEL;SVLEN=12;AN=2;AC=2;NS=86;AF=0.622093;MAF=0.377907;AC_Het=39;AC_Hom=68;AC_Hemi=0;HWE=0.818541;ExcHet=0.731556;TRF;TRFdiff=-3;TRFrepeat=AAAC;TRFovl=1;TRFstart=16372914;TRFend=16372972;TRFperiod=4;TRFcopies=11.8;TRFscore=117;TRFentropy=1.02	GT:FT:AD	1|1:PASS:1,1
+chr6	16372988	.	AGTAGAGAAT	A	60	PASS	AN=2;AC=2;NS=86;AF=0.587209;MAF=0.412791;AC_Het=39;AC_Hom=62;AC_Hemi=0;HWE=0.655704;ExcHet=0.810182;TRF;TRFdiff=-1.8;TRFrepeat=GTAGA;TRFovl=1;TRFstart=16372983;TRFend=16373002;TRFperiod=5;TRFcopies=2.4;TRFscore=36;TRFentropy=1.52	GT:FT:AD	1|1:PASS:1,1
+chr7	117490312	.	T	TACACACACAC	60	PASS	SVTYPE=INS;SVLEN=10;AN=2;AC=1;NS=86;AF=0.0348837;MAF=0.0348837;AC_Het=6;AC_Hom=0;AC_Hemi=0;HWE=1;ExcHet=0.913835;TRF;TRFdiff=5;TRFrepeat=AC;TRFovl=1;TRFstart=117490312;TRFend=117490354;TRFperiod=2;TRFcopies=26.5;TRFscore=129;TRFentropy=1;TRFsim=0.9	GT:FT:AD	1|0:PASS:1,1
+chr7	117499429	.	C	CTGTGTG	60	PASS	AN=2;AC=1;NS=86;AF=0.122093;MAF=0.122093;AC_Het=17;AC_Hom=4;AC_Hemi=0;HWE=0.603895;ExcHet=0.897824;TRF;TRFdiff=3;TRFrepeat=TG;TRFovl=1;TRFstart=117499429;TRFend=117499468;TRFperiod=2;TRFcopies=19.5;TRFscore=117;TRFentropy=1	GT:FT:AD	1|0:PASS:1,1
+chr7	117545984	.	A	AATTTT	60	PASS	AN=2;AC=1;NS=86;AF=0.255814;MAF=0.255814;AC_Het=32;AC_Hom=12;AC_Hemi=0;HWE=0.781847;ExcHet=0.714634;TRF;TRFdiff=1;TRFrepeat=ATTTT;TRFovl=1;TRFstart=117545984;TRFend=117546014;TRFperiod=5;TRFcopies=6;TRFscore=90;TRFentropy=0.72	GT:FT:AD	1|0:PASS:1,1
+chr9	27573523	.	CGCCCCG	C	60	PASS	AN=2;AC=2;NS=86;AF=0.534884;MAF=0.465116;AC_Het=42;AC_Hom=50;AC_Hemi=0;HWE=0.83167;ExcHet=0.671311;TRF;TRFdiff=-1;TRFrepeat=GCCCCG;TRFovl=1;TRFstart=27573484;TRFend=27573545;TRFperiod=6;TRFcopies=9.8;TRFscore=115;TRFentropy=1.06	GT:FT:AD	1|1:PASS:1,1
+chr14	92054874	.	GTTTGTT	G	60	PASS	AN=2;AC=1;NS=86;AF=0.30814;MAF=0.30814;AC_Het=37;AC_Hom=16;AC_Hemi=0;HWE=1;ExcHet=0.593351;TRF;TRFdiff=-1;TRFrepeat=TTTGTT;TRFovl=1;TRFstart=92054874;TRFend=92054898;TRFperiod=6;TRFcopies=3.2;TRFscore=75;TRFentropy=0.63	GT:FT:AD	1|0:PASS:1,1
+chr14	92065889	.	A	AAATAAT	60	PASS	AN=2;AC=1;NS=86;AF=0.30814;MAF=0.30814;AC_Het=37;AC_Hom=16;AC_Hemi=0;HWE=1;ExcHet=0.593351;TRF;TRFdiff=2;TRFrepeat=AAT;TRFovl=1;TRFstart=92065889;TRFend=92065907;TRFperiod=3;TRFcopies=6;TRFscore=54;TRFentropy=0.92	GT:FT:AD	1|0:PASS:1,1
+chr14	92071009	.	C	CGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCT	60	PASS	SVTYPE=INS;SVLEN=39;AN=2;AC=1;NS=86;AF=0.0523256;MAF=0.0523256;AC_Het=9;AC_Hom=0;AC_Hemi=0;HWE=1;ExcHet=0.802294;TRF;TRFdiff=13;TRFrepeat=CTG;TRFovl=1;TRFstart=92071010;TRFend=92071055;TRFperiod=3;TRFcopies=28;TRFscore=98;TRFentropy=1.56;TRFsim=0.974	GT:FT:AD	1|0:PASS:1,1
+chr15	48417448	.	T	TTTCCTTCCTTCC	60	PASS	SVTYPE=INS;SVLEN=12;AN=2;AC=1;NS=86;AF=0.401163;MAF=0.401163;AC_Het=35;AC_Hom=34;AC_Hemi=0;HWE=0.178143;ExcHet=0.955549;TRF;TRFdiff=3;TRFrepeat=TTCC;TRFovl=1;TRFstart=48417329;TRFend=48417541;TRFperiod=4;TRFcopies=51.8;TRFscore=301;TRFentropy=1.22	GT:FT:AD	0|1:PASS:1,1
+chr15	48469079	.	AATATATATATATATAAAATATAATAT	A	60	PASS	SVTYPE=DEL;SVLEN=26;AN=2;AC=1;NS=86;AF=0.0813954;MAF=0.0813954;AC_Het=14;AC_Hom=0;AC_Hemi=0;HWE=1;ExcHet=0.562805;TRF;TRFdiff=-13;TRFrepeat=AT;TRFovl=1;TRFstart=48469079;TRFend=48469153;TRFperiod=2;TRFcopies=27.5;TRFscore=143;TRFentropy=1.14	GT:FT:AD	1|0:PASS:1,1
+chr15	48542781	.	ATGTGTGTGTG	A	60	PASS	SVTYPE=DEL;SVLEN=10;AN=2;AC=1;NS=86;AF=0.174419;MAF=0.174419;AC_Het=22;AC_Hom=8;AC_Hemi=0;HWE=0.272778;ExcHet=0.92505;TRF;TRFdiff=-5;TRFrepeat=TG;TRFovl=1;TRFstart=48542781;TRFend=48542829;TRFperiod=2;TRFcopies=19.5;TRFscore=147;TRFentropy=1	GT:FT:AD	0|1:PASS:1,1
+chr16	2088881	.	GCACACA	G	60	PASS	AN=2;AC=2;NS=86;AF=0.1;MAF=0.1;AC_Het=9;AC_Hom=8;AC_Hemi=0;HWE=0.00292549;ExcHet=0.999857;TRF;TRFdiff=-3;TRFrepeat=CA;TRFovl=1;TRFstart=2088881;TRFend=2088898;TRFperiod=2;TRFcopies=6;TRFscore=54;TRFentropy=1	GT:FT:AD	1|1:PASS:1,1
+chr17	7679288	.	TTTTTA	T	60	PASS	AN=2;AC=2;NS=86;AF=0.30814;MAF=0.30814;AC_Het=27;AC_Hom=26;AC_Hemi=0;HWE=0.0209102;ExcHet=0.996765;TRF;TRFdiff=-1;TRFrepeat=TTTAT;TRFovl=1;TRFstart=7679285;TRFend=7679331;TRFperiod=5;TRFcopies=8.6;TRFscore=134;TRFentropy=0.66	GT:FT:AD	1|1:PASS:1,1
+chr17	31172331	.	GTCTGTCTC	G	60	PASS	AN=2;AC=2;NS=86;AF=0.44186;MAF=0.44186;AC_Het=28;AC_Hom=48;AC_Hemi=0;HWE=0.00200756;ExcHet=0.999736;TRF;TRFdiff=-2;TRFrepeat=TCTC;TRFovl=1;TRFstart=31172325;TRFend=31172386;TRFperiod=4;TRFcopies=13.5;TRFscore=126;TRFentropy=1.27	GT:FT:AD	1|1:PASS:1,1
+chr17	31274730	.	GGTAATA	G	60	PASS	AN=2;AC=2;NS=86;AF=0.988372;MAF=0.0116279;AC_Het=2;AC_Hom=168;AC_Hemi=0;HWE=1;ExcHet=0.994152;TRF;TRFdiff=-1;TRFrepeat=GTAATA;TRFovl=1;TRFstart=31274730;TRFend=31274764;TRFperiod=6;TRFcopies=4.8;TRFscore=105;TRFentropy=1.47	GT:FT:AD	1|1:PASS:1,1
+chr17	31313722	.	ATGTGTGTG	A	60	PASS	AN=2;AC=2;NS=86;AF=0.296512;MAF=0.296512;AC_Het=25;AC_Hom=26;AC_Hemi=0;HWE=0.00821934;ExcHet=0.99896;TRF;TRFdiff=-4;TRFrepeat=TG;TRFovl=1;TRFstart=31313722;TRFend=31313757;TRFperiod=2;TRFcopies=14;TRFscore=108;TRFentropy=1	GT:FT:AD	1|1:PASS:1,1
+chr19	11092202	.	T	TTTATTATTATTATTA	60	PASS	SVTYPE=INS;SVLEN=15;AN=2;AC=1;NS=86;AF=0.0639535;MAF=0.0639535;AC_Het=9;AC_Hom=2;AC_Hemi=0;HWE=0.288794;ExcHet=0.96855;TRF;TRFdiff=5;TRFrepeat=TTA;TRFovl=1;TRFstart=11092202;TRFend=11092233;TRFperiod=3;TRFcopies=15.7;TRFscore=96;TRFentropy=0.9;TRFsim=0.933	GT:FT:AD	0|1:PASS:1,1
+chr19	45770204	.	CCAGCAGCAGCAGCAGCAGCAGCAGCAG	C	60	PASS	SVTYPE=DEL;SVLEN=27;AN=2;AC=2;NS=86;AF=0.151163;MAF=0.151163;AC_Het=12;AC_Hom=14;AC_Hemi=0;HWE=0.000265943;ExcHet=0.999984;TRF;TRFdiff=-9;TRFrepeat=CAG;TRFovl=1;TRFstart=45770204;TRFend=45770265;TRFperiod=3;TRFcopies=11.7;TRFscore=186;TRFentropy=1.58	GT:FT:AD	1|1:PASS:1,1
